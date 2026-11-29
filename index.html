@@ -66,6 +66,13 @@ a { color: inherit; }
 .nav-links a:hover { background-size: 100% 1px; }
 .nav-links .pill { padding: 0 18px; border: 1px solid currentColor; border-radius: 999px; background-image: none; transition: background .15s var(--ease), color .15s var(--ease); }
 .nav-links .pill:hover { background: var(--on-band); color: var(--band); }
+/* Phones: name on its own line, all links in one row below */
+@media (max-width: 600px) {
+  .nav { flex-wrap: wrap; gap: 4px; }
+  .nav-links { width: 100%; justify-content: space-between; gap: 4px 0; }
+  .nav-links a { font-size: 14px; white-space: nowrap; }
+  .nav-links .pill { padding: 0 12px; }
+}
 .hero-word {
   font: 600 min(calc((100vw - var(--gutter) - var(--gutter-r)) / 1.66), 900px, 58svh)/0.82 var(--display); /* 1.66 = measured width of 'Erin' per em in Plus Jakarta 600, plus slack */
   letter-spacing: -0.065em; margin: auto 0 0; padding-top: max(48px, 0.06em);
@@ -230,7 +237,6 @@ a { color: inherit; }
 .sc-body h3 { margin: 0; font: 600 20px/1.25 var(--display); letter-spacing: -0.02em; }
 .sc-org { margin: 0; color: var(--ink); font-size: 16px; }
 .sc-text { margin: 0; color: var(--muted); font-size: 16px; }
-.sc-text em { font-family: var(--serif); font-size: 1.1em; color: var(--ink); }
 .sc-links { display: flex; flex-wrap: wrap; gap: 4px 16px; }
 .sc-links a { min-height: 44px; display: inline-flex; align-items: center; text-underline-offset: 4px; color: var(--cobalt); font-weight: 500; }
 .sc-progress { max-width: 1440px; margin: 28px auto 0; padding-left: var(--gutter); padding-right: var(--gutter-r); }
