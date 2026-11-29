@@ -31,7 +31,8 @@ window.CONTENT = {
   nav: [
     { label: "Projects", href: "#showcase" },
     { label: "Work", href: "#work" },
-    { label: "Approach", href: "#approach" }
+    { label: "Approach", href: "#approach" },
+    { label: "Skills", href: "#skills" }
   ],
   navCta: { label: "Reach out", href: "#contact" },
 
