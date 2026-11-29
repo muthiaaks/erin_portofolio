@@ -21,6 +21,7 @@ window.CONTENT = {
     nickname: "Erin",
     email: "muthiak94@gmail.com",
     linkedin: "https://www.linkedin.com/in/muthia-khaerinah-s",
+    github: "https://github.com/muthiaaks",
     city: "Bali",
     timezone: "Asia/Makassar" // Bali runs on WITA (UTC+8)
   },
@@ -33,23 +34,23 @@ window.CONTENT = {
   navCta: { label: "Reach out", href: "#contact" },
 
   hero: {
-    tagline: "Project management at Apple Developer Academy, Bali. I keep plans, people and timelines moving toward launch day.",
+    tagline: "Project management, currently in Bali. I keep teams, plans and timelines on track, from first idea to launch day.",
     milestones: ["Research", "Plan", "Build", "Launch"]
   },
 
-  intro: "I'm **Erin**, a management graduate based in Bali. I've coordinated teams from more than 20 countries, from iOS apps to events on the ground, and I care most about getting a plan safely to ==*launch day*==.",
+  intro: "I'm **Erin**, a Management graduate now learning project management at ==*Apple Developer Academy*==. I've worked at Grab, the Ministry of Finance and Telkom Indonesia, and coordinated international programs and events.",
 
   // Project showcase carousel. Order = order on the page. Add `src`/`alt` to an image to replace its placeholder.
   showcase: {
     label: "Project showcase",
     aside: "Drag, swipe or use the arrows",
     items: [
-      { category: "iOS app", title: "[App name]", org: "Apple Developer Academy, Binus Bali", year: "2026", text: "[One line on what the app does and Erin's role in building it.]", image: { placeholder: "App screens · 4:5" } },
-      { category: "Event operations", title: "Alumni activities across Indonesia", org: "IISMA Alumni Club", year: "2025 to 2026", text: "Timelines, task distribution and contingency plans for social activities in several regions.", image: { placeholder: "Event photo · 4:5" } },
-      { category: "Research", title: "International Conference on Halal", org: "Academy of Islamic Studies, Universiti Malaya", year: "2024", text: "Author and presenter at the 6th conference on halal policy, culture and sustainability.", image: { placeholder: "Presentation photo · 4:5" } },
-      { category: "Report & bulletin", title: "Semester I 2024 bulletin", org: "Ministry of Finance, Makassar Treasury", year: "2024", text: "Compiled the first-semester financial report and created a bulletin of the office's achievements.", image: { placeholder: "Bulletin cover · 4:5" } },
-      { category: "Representation", title: "ASEAN Universities Exhibition and Forum", org: "Universitas Muslim Indonesia", year: "2025", text: "Represented UMI and promoted its programs, student life and culture to international visitors.", image: { placeholder: "Exhibition booth · 4:5" } },
-      { category: "Competition", title: "National Business Plan Competition", org: "Entrepreneur In Team, Universitas Sriwijaya", year: "2023", text: "Wrote and pitched a business plan that placed 2nd runner up.", image: { placeholder: "Pitch day · 4:5" } }
+      { category: "iOS app", title: "Senara", org: "Apple Developer Academy, Binus Bali", year: "2026", text: "An iOS app that teaches blind people to play guitar chords, using the camera and voice detection.", image: { src: "images/senara.jpg", alt: "Senara chord screens on two landscape iPhones" } },
+      { category: "iOS app", title: "Strice", org: "Apple Developer Academy, Binus Bali", year: "2026", text: "An iOS app that uses machine learning to check a company's financial health and predict its next-day stock price.", image: { src: "images/strice.jpg", alt: "Strice forecast screen on an iPhone" } },
+      { category: "iOS app", title: "Rupa", org: "Apple Developer Academy, Binus Bali", year: "2026", text: "An iOS app that brings Indonesian paintings to life with narration, sound and haptics.", image: { src: "images/rupa.jpg", alt: "Rupa screens narrating the painting Sang Dalang" } },
+      { category: "iOS app", title: "KIDA", org: "Apple Developer Academy, Binus Bali", year: "2026", text: "An AI app that turns everyday objects into talking companions, so children can learn by asking questions.", image: { src: "images/kida.jpg", alt: "KIDA screens turning a water bottle into a talking character" } },
+      { category: "iOS app", title: "ParPair", org: "Apple Developer Academy, Binus Bali", year: "2026", text: "An iOS app that helps parents log their baby's feeding, sleep, diapers and activities in one place.", image: { src: "images/parpair.jpg", alt: "ParPair home screen on an iPhone" } },
+      { category: "iOS app", title: "Pastie", org: "Apple Developer Academy, Binus Bali", year: "2026", text: "An iOS app with a timer that helps you cook each type of pasta just right.", image: { src: "images/pastie.jpg", alt: "Pastie pasta timer on an iPhone" } }
     ]
   },
 
@@ -62,13 +63,16 @@ window.CONTENT = {
         status: "progress",
         dates: "Feb 2026 to now",
         role: "Learner, Project Management",
-        text: "At **Apple Developer Academy, Binus Bali**, I build iOS apps in Swift and SwiftUI with teammates from more than 20 countries. I work across the whole cycle: user research, UI/UX design, prototyping, testing and the next round of improvements.",
+        text: "At **Apple Developer Academy, Binus Bali**, I handle project management for app teams. I've worked on every stage: research, design, prototyping, coding and testing.",
         milestones: { labels: ["Research", "Design", "Prototype", "Test"], progress: 66.6 },
         images: [
-          { size: "wide", placeholder: "App screenshot · 16:10" },
-          { size: "tall", placeholder: "iPhone screen · portrait" },
-          { size: "half", placeholder: "Research or workshop photo · 16:10" },
-          { size: "half", placeholder: "Prototype or test session · 16:10" }
+          { size: "wide", src: "images/ada-senara-demo.jpg", alt: "Erin presenting Senara on stage with her team" },
+          { size: "tall", src: "images/ada-senara-booth.jpg", alt: "Erin at the Senara exhibition booth with a guitar" },
+          { size: "half", src: "images/ada-kida-pitch.jpg", alt: "Erin pitching KIDA in front of the class" },
+          { size: "half", src: "images/ada-senara-team.jpg", alt: "Senara team with guests who tested the app" },
+          { size: "half", src: "images/ada-studio.jpg", alt: "Erin and teammates working in the Academy studio" },
+          { size: "half", src: "images/ada-rupa-team.jpg", alt: "Rupa team at Apple Developer Academy, Binus Bali" },
+          { size: "full", src: "images/ada-cohort.jpg", alt: "Apple Developer Academy Bali cohort at the Independence Day celebration" }
         ]
       },
       {
@@ -101,15 +105,15 @@ window.CONTENT = {
   approach: {
     label: "Approach",
     aside: "How I work",
-    headline: "Clear owners, honest timelines, and a plan B *before* the day.",
+    headline: "A timeline first, an owner for every task, a weekly check-in, and a *plan B*.",
     // value is counted up on scroll; keep it a number with an optional suffix like + or %
     results: [
-      { value: "20+", text: "Countries represented in my Apple Developer Academy cohort" },
+      { value: "6", text: "iOS apps built at Apple Developer Academy, from research to testing" },
       { value: "300+", text: "Customers served and validated during my Telkom internship" },
       { value: "3.94", text: "GPA out of 4.00, Management, Universitas Muslim Indonesia" }
     ],
     services: [
-      { title: "Timelines & logistics", text: "Breaking an event or project into dated tasks with clear owners, and preparing the backup plan early.", tags: ["Timelines", "Task distribution", "Contingency planning"] },
+      { title: "Timelines & logistics", text: "Turning a big project or event into a schedule the whole team can follow, all the way to the day itself.", tags: ["Timelines", "Task distribution", "Contingency planning"] },
       { title: "Product development", text: "Working with designers and developers from research to testing, so the product answers real user needs.", tags: ["User research", "Prototyping & testing", "Swift & SwiftUI"] },
       { title: "Cross-cultural teams", text: "Studying and working in Indonesia and Malaysia taught me to keep mixed teams aligned in plain English.", tags: ["Stakeholder coordination", "Public speaking", "English, DET 135/160"] }
     ]
@@ -127,16 +131,16 @@ window.CONTENT = {
       [
         { title: "Author & presenter", text: "6th International Conference on Halal, Universiti Malaya", date: "Nov 2024" },
         { title: "Author & presenter", text: "International Student Symposium, UMI International Office", date: "Jul 2024" },
-        { title: "2nd runner up", text: "National Business Plan Competition, Universitas Sriwijaya", date: "Nov 2023" },
-        { title: "Product Management & Digital Marketing", text: "Certificates, Rakamin Academy", date: "Sep 2022" }
+        { title: "2nd runner up", text: "National Business Plan Competition, Universitas Sriwijaya", date: "Nov 2023" }
       ]
     ]
   },
 
   contact: {
-    headline: "Have a project that needs a *steady* plan? Let's talk.",
+    headline: "Feel free to say hi. Let's *connect*.",
     copyLabel: "Copy email",
-    linkLabel: "LinkedIn"
+    linkLabel: "LinkedIn",
+    githubLabel: "GitHub"
   },
 
   footer: {
