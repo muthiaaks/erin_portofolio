@@ -22,7 +22,8 @@ window.CONTENT = {
     email: "muthiak94@gmail.com",
     linkedin: "https://www.linkedin.com/in/muthia-khaerinah-s",
     github: "https://github.com/muthiaaks",
-    city: "Bali",
+    instagram: "https://www.instagram.com/muthiaaks",
+    city: "Bali, Indonesia",
     timezone: "Asia/Makassar" // Bali runs on WITA (UTC+8)
   },
 
@@ -140,7 +141,8 @@ window.CONTENT = {
     headline: "Feel free to say hi. Let's *connect*.",
     copyLabel: "Copy email",
     linkLabel: "LinkedIn",
-    githubLabel: "GitHub"
+    githubLabel: "GitHub",
+    instagramLabel: "Instagram"
   },
 
   footer: {
