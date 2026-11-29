@@ -25,8 +25,6 @@ window.CONTENT = {
     instagram: "https://www.instagram.com/muthiaaks",
     city: "Bali, Indonesia",
     timezone: "Asia/Makassar", // Bali runs on WITA (UTC+8)
-    availability: "Open to PM roles from Dec 2026",
-    openTo: "Bali, Jakarta, remote or abroad",
     cv: "erin-cv.pdf" // download button shows when set
   },
 
