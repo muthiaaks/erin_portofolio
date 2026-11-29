@@ -4,11 +4,11 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Erin · Muthia Khaerinah S.</title>
-<meta name="description" content="Muthia Khaerinah S. (Erin), project management at Apple Developer Academy, Bali.">
+<meta name="description" content="Muthia Khaerinah S. (Erin), project manager who also designs and codes iOS apps. Apple Developer Academy, Bali.">
 <meta name="theme-color" content="#D6E0F5">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Erin · Muthia Khaerinah S.">
-<meta property="og:description" content="Muthia Khaerinah S. (Erin), project management at Apple Developer Academy, Bali.">
+<meta property="og:description" content="Muthia Khaerinah S. (Erin), project manager who also designs and codes iOS apps. Apple Developer Academy, Bali.">
 <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -189,6 +189,11 @@ a { color: inherit; }
 .cv .meta { color: var(--muted); white-space: nowrap; }
 @media (max-width: 600px) { .cv li { grid-template-columns: 1fr; } }
 .recognition { padding-block: clamp(80px, 11vw, 160px); }
+.skills { padding-top: clamp(80px, 11vw, 160px); }
+.skill-grid { display: grid; gap: 40px 24px; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); }
+.skill-group h3 { margin: 0 0 12px; color: var(--muted); font-weight: 400; }
+.skill-group ul { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--line); }
+.skill-group li { padding-block: 10px; border-bottom: 1px solid var(--line); }
 .rec-grid { display: grid; gap: 48px; }
 @media (min-width: 900px) { .rec-grid { grid-template-columns: 1fr 1fr; gap: 64px; } }
 .email-actions { display: flex; flex-wrap: wrap; gap: 12px; }
@@ -226,6 +231,9 @@ a { color: inherit; }
 .sc-body h3 { margin: 0; font: 600 20px/1.25 var(--display); letter-spacing: -0.02em; }
 .sc-org { margin: 0; color: var(--ink); font-size: 16px; }
 .sc-text { margin: 0; color: var(--muted); font-size: 16px; }
+.sc-text em { font-family: var(--serif); font-size: 1.1em; color: var(--ink); }
+.sc-links { display: flex; flex-wrap: wrap; gap: 4px 16px; }
+.sc-links a { min-height: 44px; display: inline-flex; align-items: center; text-underline-offset: 4px; color: var(--cobalt); font-weight: 500; }
 .sc-progress { max-width: 1440px; margin: 28px auto 0; padding-left: var(--gutter); padding-right: var(--gutter-r); }
 .sc-progress .ml-track { margin: 8px 0 0; }
 .sc-progress .ml-progress { animation: none; transform-origin: left; transform: scaleX(0); width: 100%; }
@@ -262,6 +270,7 @@ html.lenis, html.lenis body { height: auto; }
   <section class="showcase" id="showcase" aria-labelledby="showcase-title"><div class="wrap" id="showcase-head"></div><div id="showcase-body"></div></section>
   <section class="work" id="work" aria-labelledby="work-title"><div class="wrap" id="work-body"></div></section>
   <section class="approach" id="approach" aria-labelledby="approach-title"><div class="wrap" id="approach-body"></div></section>
+  <section class="skills" aria-labelledby="skills-title"><div class="wrap" id="skills-body"></div></section>
   <section class="recognition" aria-labelledby="rec-title"><div class="wrap" id="rec-body"></div></section>
 </main>
 <footer class="contact" id="contact" aria-labelledby="contact-title"></footer>
@@ -331,7 +340,8 @@ html.lenis, html.lenis body { height: auto; }
         var media = im.src ? '<div class="sc-media has-img"><img src="' + esc(im.src) + '" alt="' + esc(im.alt || '') + '" loading="lazy" decoding="async" draggable="false" width="800" height="1000"></div>'
                            : '<div class="sc-media">[' + esc(im.placeholder || 'Image') + ']</div>';
         return '<article class="sc-card" role="group" aria-roledescription="slide" aria-label="' + (i + 1) + ' of ' + n + ': ' + esc(plain(it.title)) + '">' + media +
-          '<div class="sc-body"><span class="meta">' + esc(it.category + ' · ' + it.year) + '</span><h3>' + fmt(it.title) + '</h3><p class="sc-org">' + esc(it.org) + '</p><p class="sc-text">' + fmt(it.text) + '</p></div></article>';
+          '<div class="sc-body"><span class="meta">' + esc(it.category + ' · ' + it.year) + '</span><h3>' + fmt(it.title) + '</h3><p class="sc-org">' + esc(it.org) + '</p>' + (it.role ? '<span class="meta">' + esc(it.role) + '</span>' : '') + '<p class="sc-text">' + fmt(it.text) + '</p>' +
+          (it.links && it.links.length ? '<div class="sc-links">' + it.links.map(function (l) { return '<a href="' + esc(l.href) + '" target="_blank" rel="noopener">' + esc(l.label) + '</a>'; }).join('') + '</div>' : '') + '</div></article>';
       }).join('') + '</div>' +
       '<div class="sc-progress" aria-hidden="true"><div class="ml-track"><div class="ml-progress" id="sc-fill"></div><span class="ml-launch" id="sc-launch" style="left:100%"></span></div></div>';
   }
@@ -358,6 +368,11 @@ html.lenis, html.lenis body { height: auto; }
       return '<div class="service"><h3>' + esc(s.title) + '</h3><p>' + fmt(s.text) + '</p><ul>' + s.tags.map(function (t) { return '<li>' + esc(t) + '</li>'; }).join('') + '</ul></div>';
     }).join('') + '</div>';
 
+  var S = C.skills;
+  if (S) $('skills-body').innerHTML = label('skills-title', S.label, S.aside) + '<div class="skill-grid">' + S.groups.map(function (g) {
+    return '<div class="skill-group"><h3 class="meta">' + esc(g.title) + '</h3><ul>' + g.items.map(function (i) { return '<li>' + esc(i) + '</li>'; }).join('') + '</ul></div>';
+  }).join('') + '</div>';
+
   var R = C.recognition;
   $('rec-body').innerHTML = label('rec-title', R.label, R.range) + '<div class="rec-grid">' + R.columns.map(cvList).join('') + '</div>';
 
@@ -368,9 +383,10 @@ html.lenis, html.lenis body { height: auto; }
     '<button class="copy-btn" id="copy-email" type="button">' + esc(K.copyLabel) + '</button>' +
     (P.linkedin ? '<a class="link-btn" href="' + esc(P.linkedin) + '" target="_blank" rel="noopener">' + esc(K.linkLabel) + '</a>' : '') +
     (P.github ? '<a class="link-btn" href="' + esc(P.github) + '" target="_blank" rel="noopener">' + esc(K.githubLabel) + '</a>' : '') +
+    (P.cv ? '<a class="link-btn" href="' + esc(P.cv) + '" download>' + esc(K.cvLabel) + '</a>' : '') +
     (P.instagram ? '<a class="link-btn" href="' + esc(P.instagram) + '" target="_blank" rel="noopener">' + esc(K.instagramLabel) + '</a>' : '') +
-    '</div></div><div class="card" aria-label="Location and local time"><div class="card-top"><strong>' + esc(P.name) + '</strong><span class="avail">' + esc(P.nickname) + '</span></div>' +
-    '<div class="card-row"><span>' + esc(P.city) + '</span><span class="meta" id="clock" data-tz="' + esc(P.timezone) + '">--:--</span></div></div></div>' +
+    '</div></div><div class="card" aria-label="Location and local time"><div class="card-top"><strong>' + esc(P.name) + '</strong><span class="avail">' + esc(P.availability || P.nickname) + '</span></div>' +
+    '<div class="card-row"><span>' + esc(P.city) + '</span><span class="meta" id="clock" data-tz="' + esc(P.timezone) + '">--:--</span></div>' + (P.openTo ? '<span class="meta">Open to work in ' + esc(P.openTo) + '</span>' : '') + '</div></div>' +
     '<p class="foot-word" aria-hidden="true">' + esc(P.nickname) + '</p></div>' +
     '<div class="wrap"><div class="foot-meta meta"><span>' + esc(C.footer.copyright) + '</span><a href="#top">Back to top</a></div></div>';
 })();
@@ -562,7 +578,7 @@ html.lenis, html.lenis body { height: auto; }
   });
 
   /* Generic rise-in for content blocks */
-  var risers = '.project-meta, .project-text p, .earlier h3, .cv li, .placeholder-note, .service, .result p, .email, .card';
+  var risers = '.project-meta, .project-text p, .earlier h3, .cv li, .skill-group, .placeholder-note, .service, .result p, .email, .card';
   gsap.set(risers, { y: 48, autoAlpha: 0 });
   ScrollTrigger.batch(risers, {
     start: 'top 90%', once: true,
