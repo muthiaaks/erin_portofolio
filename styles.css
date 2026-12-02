@@ -50,13 +50,18 @@ a { color: inherit; }
 .nav-links a:hover { background-size: 100% 1px; }
 .nav-links .pill { padding: 0 18px; border: 1px solid currentColor; border-radius: 999px; background-image: none; transition: background .15s var(--ease), color .15s var(--ease); }
 .nav-links .pill:hover { background: var(--on-band); color: var(--band); }
-/* Phones: name on its own line, all links in one row below */
-@media (max-width: 600px) {
-  .nav { flex-wrap: wrap; gap: 4px; }
-  .nav-links { width: 100%; justify-content: space-between; gap: 4px 0; }
+/* Phones/small tablets: row 1 = name + theme + pill, row 2 = text links spread full width */
+@media (max-width: 720px) {
+  .nav { flex-wrap: wrap; justify-content: space-between; gap: 0 8px; padding-block: 12px 8px; }
+  .nav-links { display: contents; }
+  .nav-name { order: 0; margin-right: auto; min-height: 44px; display: inline-flex; align-items: center; }
+  .nav .theme-btn { order: 1; }
+  .nav-links .pill { order: 2; padding: 0 12px; }
+  .nav::after { content: ""; order: 3; flex-basis: 100%; } /* forces the line break */
+  .nav-links a:not(.pill) { order: 4; }
   .nav-links a { font-size: 14px; white-space: nowrap; }
-  .nav-links .pill { padding: 0 12px; }
 }
+@media (max-width: 340px) { .nav-name { font-size: 14px; } }
 .hero-word {
   font: 600 min(calc((100vw - var(--gutter) - var(--gutter-r)) / 1.66), 900px, 58svh)/0.82 var(--display); /* 1.66 = measured width of 'Erin' per em in Plus Jakarta 600, plus slack */
   letter-spacing: -0.065em; margin: auto 0 0; padding-top: max(48px, 0.06em);
