@@ -1,5 +1,5 @@
-/* Light/dark theme. Loaded in <head> so a saved choice applies before first paint.
-   No saved choice = follow the device setting (styles.css prefers-color-scheme). */
+/* Light/dark theme. Loaded in <head> so the theme applies before first paint.
+   Starts dark; a visitor's choice from the button is saved and wins. */
 (function () {
   var root = document.documentElement;
   var media = window.matchMedia('(prefers-color-scheme: dark)');
@@ -10,8 +10,8 @@
     var m = document.querySelector('meta[name="theme-color"]');
     if (m) m.setAttribute('content', BAND[current()]);
   }
-  var s = saved();
-  if (s === 'light' || s === 'dark') root.setAttribute('data-theme', s);
+  // Dark by default for every visitor; light only after they pick it with the button
+  root.setAttribute('data-theme', saved() === 'light' ? 'light' : 'dark');
   paintBar();
   if (media.addEventListener) media.addEventListener('change', paintBar);
 
