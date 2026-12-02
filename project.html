@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Project · Erin</title>
+<meta name="theme-color" content="#D6E0F5">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,300..700;1,300..700&family=Instrument+Serif:ital@0;1&display=swap">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="cs-hero" id="hero"></header>
+<main id="main"></main>
+<noscript><p style="padding:24px;font:16px/1.5 sans-serif">This page needs JavaScript to show its content.</p></noscript>
+<script src="content.js"></script>
+<script>
+/* Case study page: renders one showcase item from content.js, picked by ?p=<slug>. */
+(function () {
+  var C = window.CONTENT;
+  function esc(s) { return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;'); }
+  function fmt(s) {
+    return esc(s)
+      .replace(/==(.+?)==/g, '<span class="mark">$1</span>')
+      .replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>')
+      .replace(/\*(.+?)\*/g, '<em>$1</em>');
+  }
+  function plain(s) { return String(s).replace(/==|\*\*|\*/g, ''); }
+  function link(l) { return '<a href="' + esc(l.href) + '" target="_blank" rel="noopener">' + esc(l.label) + '</a>'; }
+  function wall(images) {
+    return '<div class="wall">' + images.map(function (im) {
+      return '<div class="frame w-' + esc(im.size || 'half') + '" style="padding:0"><img src="' + esc(im.src) + '" alt="' + esc(im.alt || '') + '" loading="lazy" decoding="async" style="width:100%;height:100%;object-fit:' + (im.fit === 'contain' ? 'contain' : 'cover') + ';border-radius:3px"></div>';
+    }).join('') + '</div>';
+  }
+
+  var items = (C && C.showcase && C.showcase.items) || [];
+  var slug = new URLSearchParams(location.search).get('p');
+  var i = -1;
+  items.forEach(function (it, k) { if (it.slug === slug) i = k; });
+  var nav = '<div class="wrap"><nav class="nav" aria-label="Main"><a class="nav-name" href="index.html">' + esc(C ? C.person.name : 'Home') + '</a>' +
+    '<div class="nav-links"><a href="index.html#showcase">← All projects</a><a class="pill" href="index.html#contact">' + esc(C ? C.navCta.label : 'Contact') + '</a></div></nav>';
+
+  if (i < 0) {
+    document.getElementById('hero').innerHTML = nav + '<div class="cs-head"><h1>Not found</h1><p class="cs-summary">This project doesn\'t exist. <a href="index.html#showcase">See all projects</a>.</p></div></div>';
+    return;
+  }
+  var it = items[i], d = it.details || {}, next = items[(i + 1) % items.length];
+  document.title = plain(it.title) + ' · ' + C.person.nickname;
+
+  // details.facts replaces the default rows, so each case study can spell out who, when, where and how.
+  var facts = (d.facts || [['Type', it.category], ['Year', it.year], ['Where', it.org], ['Role & team', it.role]])
+    .filter(function (f) { return f[1]; });
+  document.getElementById('hero').innerHTML = nav +
+    '<div class="cs-head"><span class="meta">' + esc(it.category + ' · ' + it.year) + '</span><h1>' + fmt(it.title) + '</h1>' +
+    '<p class="cs-summary">' + fmt(d.summary || it.text) + '</p>' +
+    (it.links && it.links.length ? '<div class="sc-links">' + it.links.map(link).join('') + '</div>' : '') +
+    '<dl class="cs-facts">' + facts.map(function (f) { return '<div><dt class="meta">' + esc(f[0]) + '</dt><dd>' + esc(f[1]) + '</dd></div>'; }).join('') + '</dl></div></div>';
+
+  var im = it.image || {};
+  document.getElementById('main').innerHTML =
+    (im.src ? '<div class="cs-cover"><img src="' + esc(im.src) + '" alt="' + esc(im.alt || '') + '" width="800" height="1000"></div>' : '') +
+    '<div class="cs-body"><div class="wrap">' +
+    (d.sections || []).map(function (s) {
+      var paras = [].concat(s.text || []).map(function (p) { return '<p>' + fmt(p) + '</p>'; }).join('');
+      var list = s.list ? '<ul>' + s.list.map(function (li) { return '<li>' + fmt(li) + '</li>'; }).join('') + '</ul>' : '';
+      return '<section class="cs-section"><div>' + (s.kicker ? '<span class="meta">' + esc(s.kicker) + '</span>' : '') + '<h2>' + fmt(s.title) + '</h2></div>' +
+        '<div class="cs-text">' + paras + list + '</div>' + (s.images && s.images.length ? wall(s.images) : '') + '</section>';
+    }).join('') +
+    (next && next !== it ? '<a class="cs-next" href="project.html?p=' + encodeURIComponent(next.slug) + '"><span><span class="meta">Next project</span><strong>' + fmt(next.title) + ' →</strong></span><span class="meta">' + esc(next.category + ' · ' + next.year) + '</span></a>' : '') +
+    '</div></div>';
+})();
+</script>
+</body>
+</html>
