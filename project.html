@@ -62,15 +62,17 @@
     sections.map(function (_, k) { return k === n - 1 ? '<span class="ml-launch" style="left:100%"></span>' : '<span class="ml-node" style="left:' + (k / (n - 1) * 100).toFixed(1) + '%"></span>'; }).join('') +
     '</div><div class="ml-labels meta">' + sections.map(function (s) { return '<a href="#' + sid(s) + '">' + esc(s.kicker || s.title) + '</a>'; }).join('') + '</div></nav>' : '';
 
+  // Cover sits in the hero's right column, beside the title, so it is fully visible on load
+  var im = it.image || {};
   document.getElementById('hero').innerHTML = nav +
-    '<div class="cs-head"><span class="meta">' + esc(it.category + ' · ' + it.year + ' · ' + it.org) + '</span><h1>' + fmt(it.title) + '</h1>' +
-    '<div class="cs-head-foot"><div><p class="cs-summary">' + fmt(d.summary || it.text) + '</p>' +
-    (it.links && it.links.length ? '<div class="sc-links">' + it.links.map(link).join('') + '</div>' : '') + '</div>' + menu + '</div>' +
+    '<div class="cs-head"><div class="cs-intro"><div class="cs-intro-text"><span class="meta">' + esc(it.category + ' · ' + it.year + ' · ' + it.org) + '</span><h1>' + fmt(it.title) + '</h1>' +
+    '<p class="cs-summary">' + fmt(d.summary || it.text) + '</p>' +
+    (it.links && it.links.length ? '<div class="sc-links">' + it.links.map(link).join('') + '</div>' : '') + '</div>' +
+    (im.src ? '<figure class="cs-cover"><img src="' + esc(im.src) + '" alt="' + esc(im.alt || '') + '" width="800" height="1000"></figure>' : '') + '</div>' +
+    menu +
     '<dl class="cs-facts">' + facts.map(function (f) { return '<div><dt class="meta">' + esc(f[0]) + '</dt><dd>' + esc(f[1]) + '</dd></div>'; }).join('') + '</dl></div></div>';
 
-  var im = it.image || {};
   document.getElementById('main').innerHTML =
-    (im.src ? '<div class="cs-cover"><img src="' + esc(im.src) + '" alt="' + esc(im.alt || '') + '" width="800" height="1000"></div>' : '') +
     sections.map(function (s, k) {
       var paras = [].concat(s.text || []).map(function (p) { return '<p>' + fmt(p) + '</p>'; }).join('');
       var list = s.list ? '<ul>' + s.list.map(function (li) { return '<li>' + fmt(li) + '</li>'; }).join('') + '</ul>' : '';
@@ -99,7 +101,7 @@
 
   gsap.timeline({ defaults: { ease: EXPO } })
     .from('.cs-head h1', { yPercent: 40, autoAlpha: 0, duration: 1.4 })
-    .from('.cs-head > .meta, .cs-summary, .cs-hero .sc-links', { y: 24, autoAlpha: 0, duration: 1, stagger: 0.08 }, 0.2)
+    .from('.cs-intro-text > .meta, .cs-summary, .cs-hero .sc-links', { y: 24, autoAlpha: 0, duration: 1, stagger: 0.08 }, 0.2)
     .from('.cs-hero .ml-progress', { scaleX: 0, transformOrigin: 'left', duration: 1.4, ease: 'power3.inOut' }, 0.4)
     .from('.cs-hero .ml-node', { scale: 0, duration: 0.6, stagger: 0.15, ease: 'back.out(3)' }, 0.5)
     .from('.cs-hero .ml-launch', { scale: 0, rotation: -180, duration: 0.9, ease: 'back.out(2.2)' }, 1.2)
