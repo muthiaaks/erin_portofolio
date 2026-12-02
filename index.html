@@ -14,6 +14,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,300..700;1,300..700&family=Instrument+Serif:ital@0;1&display=swap">
 <link rel="stylesheet" href="styles.css">
+<script src="theme.js"></script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -72,7 +73,7 @@
   $('hero').innerHTML =
     '<div class="wrap"><nav class="nav" aria-label="Main"><a class="nav-name" href="#top" id="top">' + esc(C.person.name) + '</a><div class="nav-links">' +
     C.nav.map(function (l) { return '<a href="' + esc(l.href) + '">' + esc(l.label) + '</a>'; }).join('') +
-    '<a class="pill" href="' + esc(C.navCta.href) + '">' + esc(C.navCta.label) + '</a></div></nav>' +
+    (window.themeButton ? themeButton() : '') + '<a class="pill" href="' + esc(C.navCta.href) + '">' + esc(C.navCta.label) + '</a></div></nav>' +
     '<h1 class="hero-word" aria-label="' + esc(C.person.nickname + ', ' + plain(C.hero.tagline)) + '">' + esc(C.person.nickname) + '</h1>' +
     '<div class="hero-foot"><p class="hero-line">' + fmt(C.hero.tagline) + '</p><div>' + milestones(C.hero.milestones, 100) + '</div></div></div>';
 

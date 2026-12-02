@@ -9,6 +9,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,300..700;1,300..700&family=Instrument+Serif:ital@0;1&display=swap">
 <link rel="stylesheet" href="styles.css">
+<script src="theme.js"></script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -40,7 +41,7 @@
   var i = -1;
   items.forEach(function (it, k) { if (it.slug === slug) i = k; });
   var nav = '<div class="wrap"><nav class="nav" aria-label="Main"><a class="nav-name" href="index.html">' + esc(C ? C.person.name : 'Home') + '</a>' +
-    '<div class="nav-links"><a href="index.html#showcase">← All projects</a><a class="pill" href="index.html#contact">' + esc(C ? C.navCta.label : 'Contact') + '</a></div></nav>';
+    '<div class="nav-links"><a href="index.html#showcase">← All projects</a>' + (window.themeButton ? themeButton() : '') + '<a class="pill" href="index.html#contact">' + esc(C ? C.navCta.label : 'Contact') + '</a></div></nav>';
 
   if (i < 0) {
     document.getElementById('hero').innerHTML = nav + '<div class="cs-head"><h1>Not found</h1><p class="cs-summary">This project doesn\'t exist. <a href="index.html#showcase">See all projects</a>.</p></div></div>';
@@ -52,24 +53,76 @@
   // details.facts replaces the default rows, so each case study can spell out who, when, where and how.
   var facts = (d.facts || [['Type', it.category], ['Year', it.year], ['Where', it.org], ['Role & team', it.role]])
     .filter(function (f) { return f[1]; });
+  var sections = d.sections || [];
+  function sid(s) { return String(s.kicker || s.title).toLowerCase().replace(/[^a-z0-9]+/g, '-'); }
+  function pad(n) { return (n < 10 ? '0' : '') + n; }
+  // Milestone line from the homepage, here as the section menu: one node per section, launch diamond on the last
+  var n = sections.length;
+  var menu = n > 1 ? '<nav class="ml" aria-label="Sections"><div class="ml-track" aria-hidden="true"><div class="ml-progress" style="width:100%"></div>' +
+    sections.map(function (_, k) { return k === n - 1 ? '<span class="ml-launch" style="left:100%"></span>' : '<span class="ml-node" style="left:' + (k / (n - 1) * 100).toFixed(1) + '%"></span>'; }).join('') +
+    '</div><div class="ml-labels meta">' + sections.map(function (s) { return '<a href="#' + sid(s) + '">' + esc(s.kicker || s.title) + '</a>'; }).join('') + '</div></nav>' : '';
+
   document.getElementById('hero').innerHTML = nav +
-    '<div class="cs-head"><span class="meta">' + esc(it.category + ' · ' + it.year) + '</span><h1>' + fmt(it.title) + '</h1>' +
-    '<p class="cs-summary">' + fmt(d.summary || it.text) + '</p>' +
-    (it.links && it.links.length ? '<div class="sc-links">' + it.links.map(link).join('') + '</div>' : '') +
+    '<div class="cs-head"><span class="meta">' + esc(it.category + ' · ' + it.year + ' · ' + it.org) + '</span><h1>' + fmt(it.title) + '</h1>' +
+    '<div class="cs-head-foot"><div><p class="cs-summary">' + fmt(d.summary || it.text) + '</p>' +
+    (it.links && it.links.length ? '<div class="sc-links">' + it.links.map(link).join('') + '</div>' : '') + '</div>' + menu + '</div>' +
     '<dl class="cs-facts">' + facts.map(function (f) { return '<div><dt class="meta">' + esc(f[0]) + '</dt><dd>' + esc(f[1]) + '</dd></div>'; }).join('') + '</dl></div></div>';
 
   var im = it.image || {};
   document.getElementById('main').innerHTML =
     (im.src ? '<div class="cs-cover"><img src="' + esc(im.src) + '" alt="' + esc(im.alt || '') + '" width="800" height="1000"></div>' : '') +
-    '<div class="cs-body"><div class="wrap">' +
-    (d.sections || []).map(function (s) {
+    sections.map(function (s, k) {
       var paras = [].concat(s.text || []).map(function (p) { return '<p>' + fmt(p) + '</p>'; }).join('');
       var list = s.list ? '<ul>' + s.list.map(function (li) { return '<li>' + fmt(li) + '</li>'; }).join('') + '</ul>' : '';
-      return '<section class="cs-section"><div>' + (s.kicker ? '<span class="meta">' + esc(s.kicker) + '</span>' : '') + '<h2>' + fmt(s.title) + '</h2></div>' +
-        '<div class="cs-text">' + paras + list + '</div>' + (s.images && s.images.length ? wall(s.images) : '') + '</section>';
+      var deep = s.kicker === 'Contribution';
+      return '<section class="cs-band' + (deep ? ' cs-deep' : '') + '" id="' + sid(s) + '"><div class="wrap"><div class="cs-section">' +
+        '<div class="section-label"><span class="meta">' + esc(s.kicker || '') + '</span><span class="meta">' + esc(plain(it.title)) + '</span></div>' +
+        '<div><span class="cs-num" aria-hidden="true">' + pad(k + 1) + '</span><h2>' + fmt(s.title) + '</h2></div>' +
+        '<div class="cs-text">' + paras + list + '</div>' + (s.images && s.images.length ? wall(s.images) : '') + '</div></div></section>';
     }).join('') +
-    (next && next !== it ? '<a class="cs-next" href="project.html?p=' + encodeURIComponent(next.slug) + '"><span><span class="meta">Next project</span><strong>' + fmt(next.title) + ' →</strong></span><span class="meta">' + esc(next.category + ' · ' + next.year) + '</span></a>' : '') +
-    '</div></div>';
+    '<footer class="cs-next-band"><div class="wrap">' +
+    (next && next !== it ? '<a class="cs-next" href="project.html?p=' + encodeURIComponent(next.slug) + '"><span class="meta">Next project · ' + esc(next.category + ' · ' + next.year) + '</span><strong>' + fmt(next.title) + ' <span aria-hidden="true">→</span></strong></a>' : '') +
+    '<div class="foot-meta meta"><span>' + esc(C.footer.copyright) + '</span><a href="index.html#showcase">All projects</a></div></div></footer>';
+})();
+</script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+<script>
+/* Motion, matching the homepage. Content stays visible if the libraries fail or motion is reduced. */
+(function () {
+  if (!window.gsap || !window.ScrollTrigger || !document.querySelector('.cs-band')) return;
+  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  gsap.registerPlugin(ScrollTrigger);
+  document.documentElement.classList.add('is-animated');
+  var $$ = function (s) { return Array.prototype.slice.call(document.querySelectorAll(s)); };
+  var EXPO = 'expo.out';
+
+  gsap.timeline({ defaults: { ease: EXPO } })
+    .from('.cs-head h1', { yPercent: 40, autoAlpha: 0, duration: 1.4 })
+    .from('.cs-head > .meta, .cs-summary, .cs-hero .sc-links', { y: 24, autoAlpha: 0, duration: 1, stagger: 0.08 }, 0.2)
+    .from('.cs-hero .ml-progress', { scaleX: 0, transformOrigin: 'left', duration: 1.4, ease: 'power3.inOut' }, 0.4)
+    .from('.cs-hero .ml-node', { scale: 0, duration: 0.6, stagger: 0.15, ease: 'back.out(3)' }, 0.5)
+    .from('.cs-hero .ml-launch', { scale: 0, rotation: -180, duration: 0.9, ease: 'back.out(2.2)' }, 1.2)
+    .from('.cs-facts > div', { y: 20, autoAlpha: 0, duration: 0.9, stagger: 0.06 }, 0.6)
+    .from('.cs-cover img', { y: 80, autoAlpha: 0, duration: 1.4 }, 0.5);
+
+  $$('.cs-band .section-label').forEach(function (el) {
+    gsap.fromTo(el, { backgroundSize: '0% 1px' }, { backgroundSize: '100% 1px', duration: 1.6, ease: 'expo.inOut', scrollTrigger: { trigger: el, start: 'top 88%' } });
+  });
+  var risers = '.cs-num, .cs-section h2, .cs-text p, .cs-text li';
+  gsap.set(risers, { y: 40, autoAlpha: 0 });
+  ScrollTrigger.batch(risers, { start: 'top 90%', once: true,
+    onEnter: function (b) { gsap.to(b, { y: 0, autoAlpha: 1, duration: 1.2, stagger: 0.07, ease: EXPO, overwrite: true }); } });
+  $$('.cs-band .frame').forEach(function (f) {
+    gsap.fromTo(f, { clipPath: 'inset(14% 10% 14% 10% round 16px)', scale: 0.95 },
+      { clipPath: 'inset(0% 0% 0% 0% round 4px)', scale: 1, ease: 'none', scrollTrigger: { trigger: f, start: 'top 98%', end: 'top 50%', scrub: 0.6 } });
+  });
+  // Curtain only on the blush band: the footer is too close to the page end to finish opening
+  $$('.cs-deep').forEach(function (el) {
+    gsap.fromTo(el, { clipPath: 'inset(0% 4% 0% 4% round 32px)' }, { clipPath: 'inset(0% 0% 0% 0% round 0px)', ease: 'none',
+      scrollTrigger: { trigger: el, start: 'top bottom', end: 'top 30%', scrub: true } });
+  });
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(function () { ScrollTrigger.refresh(); });
 })();
 </script>
 </body>

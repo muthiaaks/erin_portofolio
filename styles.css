@@ -256,32 +256,76 @@ html.lenis, html.lenis body { height: auto; }
 .sc-open:hover { text-decoration: underline; text-underline-offset: 4px; }
 .sc-links { position: relative; z-index: 2; }
 
-/* ---------- Case study page (project.html) ---------- */
+/* ---------- Case study page (project.html): same bands and motifs as the homepage ---------- */
+/* Hero: powder-blue band, big title, milestone line doubles as the section menu */
 .cs-hero { background: var(--band); color: var(--on-band); }
-.cs-hero .wrap { padding-bottom: clamp(48px, 7vw, 96px); }
-.cs-head { display: grid; gap: 24px; padding-top: clamp(40px, 7vw, 96px); }
-.cs-head h1 { font: 600 clamp(56px, 11vw, 160px)/0.9 var(--display); letter-spacing: -0.055em; margin: 0 0 0 -0.04em; }
-.cs-summary { font: 500 clamp(20px, 2.1vw, 26px)/1.4 var(--display); letter-spacing: -0.015em; max-width: 34ch; margin: 0; text-wrap: balance; }
-.cs-facts { display: grid; gap: 20px 32px; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); margin: 16px 0 0; padding-top: 20px; border-top: 1px solid color-mix(in srgb, var(--on-band) 30%, transparent); }
-.cs-facts div { display: grid; gap: 6px; }
+.cs-hero .wrap { padding-bottom: clamp(160px, 18vw, 260px); }
+.cs-head { display: grid; gap: 28px; padding-top: clamp(40px, 7vw, 96px); }
+.cs-head h1 { font: 600 clamp(64px, 13vw, 200px)/0.86 var(--display); letter-spacing: -0.06em; margin: 0 0 0 -0.04em; }
+.cs-head-foot { display: grid; gap: 28px; }
+@media (min-width: 900px) { .cs-head-foot { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: end; gap: 48px; } }
+.cs-summary { font: 500 clamp(20px, 2.1vw, 26px)/1.4 var(--display); letter-spacing: -0.015em; max-width: 30ch; margin: 0; text-wrap: balance; }
+.cs-hero .sc-links { margin-top: 16px; }
+.cs-hero .sc-links a { color: var(--on-band); }
+.cs-hero .ml-track { background: color-mix(in srgb, var(--on-band) 30%, transparent); }
+.cs-hero .ml-progress { background: var(--on-band); }
+.cs-hero .ml-node { background: var(--band); border-color: var(--on-band); }
+.cs-hero .ml-labels a { color: var(--on-band-muted); text-decoration: none; min-height: 32px; display: inline-flex; align-items: center; }
+.cs-hero .ml-labels a:hover { color: var(--on-band); text-decoration: underline; text-underline-offset: 4px; }
+.cs-facts { display: grid; gap: 20px 24px; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); margin: 8px 0 0; padding-top: 20px; border-top: 1px solid color-mix(in srgb, var(--on-band) 30%, transparent); }
+.cs-facts div { display: grid; gap: 6px; align-content: start; }
 .cs-facts dt { color: var(--on-band-muted); }
-.cs-facts dd { margin: 0; }
-.cs-hero .sc-links a { color: var(--on-band); text-decoration: underline; }
-.cs-cover { max-width: 1440px; margin: 0 auto; padding: clamp(48px, 7vw, 96px) var(--gutter-r) 0 var(--gutter); }
-.cs-cover img { display: block; width: min(100%, 440px); height: auto; margin: 0 auto; border-radius: 6px; border: 1px solid var(--line); }
-.cs-body { padding-block: clamp(64px, 9vw, 128px); }
-.cs-section { display: grid; gap: 16px 40px; padding-block: clamp(40px, 6vw, 72px); border-top: 1px solid var(--line); }
-@media (min-width: 900px) { .cs-section { grid-template-columns: minmax(0, 4fr) minmax(0, 8fr); } }
-.cs-section h2 { font: 600 clamp(24px, 2.6vw, 32px)/1.2 var(--display); letter-spacing: -0.025em; margin: 0; }
-.cs-section .meta { color: var(--muted); display: block; margin-bottom: 8px; }
-.cs-text { display: grid; gap: 16px; max-width: 62ch; }
-.cs-text p { margin: 0; font-size: 18px; color: var(--muted); }
-.cs-text strong { color: var(--ink); font-weight: 500; }
-.cs-text ul { margin: 0; padding-left: 1.2em; color: var(--muted); font-size: 18px; display: grid; gap: 8px; }
-.cs-section .wall { grid-column: 1 / -1; margin-top: 16px; }
-.cs-next { display: flex; justify-content: space-between; align-items: end; gap: 24px; padding-top: 24px; border-top: 1px solid var(--line); text-decoration: none; }
-.cs-next strong { display: block; font: 600 clamp(40px, 7vw, 96px)/1 var(--display); letter-spacing: -0.045em; transition: transform .3s var(--ease); }
-.cs-next:hover strong { transform: translateX(12px); }
-.cs-next .meta { color: var(--muted); }
+.cs-facts dd { margin: 0; font-weight: 500; }
+
+/* Cover image straddles the bottom edge of the hero band */
+.cs-cover { max-width: 1440px; margin: calc(-1 * clamp(120px, 14vw, 210px)) auto 0; padding: 0 var(--gutter-r) 0 var(--gutter); position: relative; }
+.cs-cover img { display: block; width: min(100%, 420px); height: auto; margin: 0 auto; border-radius: 12px; border: 1px solid var(--line); box-shadow: 0 30px 60px -30px rgba(30, 37, 64, .45); }
+
+/* Sections: numbered labels on paper, contribution on the blush band */
+.cs-band { padding-block: clamp(72px, 9vw, 128px); }
+.cs-band:not(.cs-deep) + .cs-band:not(.cs-deep) { padding-top: 0; }
+.cs-section { display: grid; gap: 20px 48px; }
+@media (min-width: 900px) { .cs-section { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); } }
+.cs-section .section-label { grid-column: 1 / -1; margin-bottom: clamp(8px, 2vw, 24px); }
+.cs-num { font: italic 400 clamp(48px, 6vw, 84px)/0.9 var(--serif); color: var(--rose); display: block; margin-bottom: 12px; }
+.cs-section h2 { font: 600 clamp(28px, 3.4vw, 46px)/1.1 var(--display); letter-spacing: -0.03em; margin: 0; max-width: 16ch; text-wrap: balance; }
+.cs-text { display: grid; gap: 18px; max-width: 60ch; align-content: start; }
+.cs-text p { margin: 0; font-size: 18px; line-height: 1.65; color: var(--muted); }
+.cs-text strong { color: var(--ink); font-weight: 600; }
+.cs-text ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 0; border-top: 1px solid var(--line); }
+.cs-text li { position: relative; padding: 14px 0 14px 28px; border-bottom: 1px solid var(--line); color: var(--muted); font-size: 17px; }
+.cs-text li::before { content: ""; position: absolute; left: 4px; top: 22px; width: 8px; height: 8px; background: var(--blush); border: 1.5px solid var(--ink); transform: rotate(45deg); }
+.cs-section .wall { grid-column: 1 / -1; margin-top: clamp(16px, 3vw, 40px); }
 /* Two phone screens side by side: centre them in the 6-column wall */
 @media (min-width: 701px) { .cs-section .wall > .w-tall:first-child:nth-last-child(2) { grid-column: 2 / span 2; } }
+
+.cs-deep { background: var(--deep); color: var(--on-deep); }
+.cs-deep .section-label { background-image: linear-gradient(var(--deep-line), var(--deep-line)); color: var(--on-deep-muted); }
+.cs-deep .section-label h2 { color: var(--on-deep); }
+.cs-deep .cs-text p, .cs-deep .cs-text li { color: var(--on-deep-muted); }
+.cs-deep .cs-text strong { color: var(--on-deep); }
+.cs-deep .cs-text ul, .cs-deep .cs-text li { border-color: var(--deep-line); }
+.cs-deep .cs-text li { font-size: clamp(18px, 1.6vw, 22px); color: var(--on-deep); padding-block: 20px; }
+.cs-deep .cs-text li::before { top: 30px; background: var(--rose); border-color: var(--rose); }
+
+/* Next project: powder-blue band like the homepage footer */
+.cs-next-band { background: var(--band); color: var(--on-band); overflow: hidden; }
+.cs-next { display: block; padding-block: clamp(64px, 9vw, 120px) clamp(24px, 4vw, 40px); text-decoration: none; }
+.cs-next .meta { color: var(--on-band-muted); }
+.cs-next strong { display: block; font: 600 clamp(64px, 14vw, 220px)/0.9 var(--display); letter-spacing: -0.06em; margin: 12px 0 0 -0.04em; transition: transform .5s var(--ease); }
+.cs-next strong span { font-family: var(--serif); font-style: italic; font-weight: 400; letter-spacing: 0; }
+.cs-next:hover strong { transform: translateX(16px); }
+.cs-next-band .foot-meta { margin-top: 0; }
+
+/* ---------- Theme toggle (theme.js): moon in light mode, sun in dark mode ---------- */
+.theme-btn { width: 44px; height: 44px; border-radius: 50%; border: 1px solid currentColor; background: none; color: inherit; display: inline-grid; place-items: center; padding: 0; transition: background .15s var(--ease), color .15s var(--ease); }
+.theme-btn:hover { background: var(--on-band); color: var(--band); }
+.theme-btn svg { width: 18px; height: 18px; }
+.theme-btn .i-sun { display: none; }
+:root[data-theme="dark"] .theme-btn .i-sun { display: block; }
+:root[data-theme="dark"] .theme-btn .i-moon { display: none; }
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) .theme-btn .i-sun { display: block; }
+  :root:not([data-theme="light"]) .theme-btn .i-moon { display: none; }
+}
+@media (max-width: 600px) { .theme-btn { width: 36px; height: 36px; } }
