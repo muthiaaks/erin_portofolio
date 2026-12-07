@@ -22,7 +22,7 @@
 window.CONTENT = {
   site: {
     title: "Erin · Muthia Khaerinah S.",
-    description: "Muthia Khaerinah S. (Erin), project manager who also designs and codes iOS apps. Apple Developer Academy, Bali."
+    description: "Muthia Khaerinah S. (Erin), product manager who also designs and codes iOS apps. Apple Developer Academy, Bali."
   },
 
   person: {
@@ -46,21 +46,21 @@ window.CONTENT = {
   navCta: { label: "Reach out", href: "#contact" },
 
   hero: {
-    tagline: "Project manager who also designs and codes. I keep teams, plans and timelines on track, from first idea to launch day.",
+    tagline: "Product manager who also designs and codes. I keep teams, plans and timelines on track, from first idea to launch day.",
     milestones: ["Research", "Plan", "Build", "Launch"]
   },
 
-  intro: "I'm **Erin**, a Financial Management graduate building iOS apps at ==*Apple Developer Academy*== as project manager, designer and front-end engineer. I've worked at Grab, the Ministry of Finance and Telkom Indonesia, and coordinated international programs and events.",
+  intro: "I'm **Erin**, a Financial Management graduate building iOS apps at ==*Apple Developer Academy*== as product manager, designer and front-end engineer. I've worked at Grab, the Ministry of Finance and Telkom Indonesia, and coordinated international programs and events.",
 
   // Project showcase carousel. Order = order on the page. Add `src`/`alt` to an image to replace its placeholder.
   showcase: {
     label: "Project showcase",
     aside: "Drag, swipe or use the arrows",
     items: [
-      { slug: "senara", category: "iOS app", title: "Senara", org: "Apple Developer Academy, Binus Bali", year: "2026", role: "Team of 5 · 9 weeks", text: "An iOS app that teaches blind and low-vision beginners guitar chords by voice. Co-project manager, UI/UX designer and front-end developer.", links: [{ label: "Try on TestFlight", href: "https://testflight.apple.com/join/5jKJfXB2" }, { label: "Instagram", href: "https://www.instagram.com/senara_app" }], image: { src: "images/senara.jpg", alt: "Senara chord screens on two landscape iPhones" },
+      { slug: "senara", category: "iOS app", title: "Senara", org: "Apple Developer Academy, Binus Bali", year: "2026", role: "Team of 5 · 9 weeks", text: "An iOS app that teaches blind and low-vision beginners guitar chords by voice. Co-product manager, UI/UX designer and front-end developer.", links: [{ label: "Try on TestFlight", href: "https://testflight.apple.com/join/5jKJfXB2" }, { label: "Instagram", href: "https://www.instagram.com/senara_app" }], image: { src: "images/senara.jpg", alt: "Senara chord screens on two landscape iPhones" },
         details: {
           summary: "An iOS app that helps blind and low-vision beginners learn guitar chords independently, through spoken instructions, camera-based hand checks and audio analysis of each strum.",
-          facts: [["Who it's for", "Blind and low-vision guitar beginners"], ["Team", "5 members"], ["Role", "Co-project manager, UI/UX designer, front-end developer"], ["When", "Sep to Nov 2026 · 9 weeks"], ["Where", "Apple Developer Academy, Binus Bali"], ["Tools", "SwiftUI, Core ML, Vision, AVFoundation, Speech"]],
+          facts: [["Who it's for", "Blind and low-vision guitar beginners"], ["Team", "5 members"], ["Role", "Co-product manager, UI/UX designer, front-end developer"], ["When", "Sep to Nov 2026 · 9 weeks"], ["Where", "Apple Developer Academy, Binus Bali"], ["Tools", "SwiftUI, Core ML, Vision, AVFoundation, Speech"]],
           sections: [
             { kicker: "Why", title: "Guitar learning relies on sight", text: ["The project started from a broader question: how can blind people enjoy entertainment independently? Learning guitar stood out as a clear gap. Chord diagrams, video lessons and teachers pointing at the fretboard are all visual.", "Without real-time feedback, a blind learner cannot confirm whether a finger is on the right string or fret, or whether a string is muted. Most depend on a sighted teacher to check."] },
             { kicker: "What", title: "A voice-guided chord coach", list: [
@@ -223,7 +223,7 @@ window.CONTENT = {
         status: "progress",
         dates: "Feb 2026 to now",
         role: "Learner · PM, design & front end",
-        text: "At **Apple Developer Academy, Binus Bali**, I've built six iOS apps, switching between project manager, designer and front-end engineer depending on what the team needed. I've worked on every stage: research, design, prototyping, coding and testing.",
+        text: "At **Apple Developer Academy, Binus Bali**, I've built six iOS apps, switching between product manager, designer and front-end engineer depending on what the team needed. I've worked on every stage: research, design, prototyping, coding and testing.",
         milestones: { labels: ["Research", "Design", "Prototype", "Test"], progress: 66.6 },
         images: [
           { size: "wide", src: "images/ada-senara-demo.jpg", alt: "Erin presenting Senara on stage with her team" },
@@ -285,7 +285,7 @@ window.CONTENT = {
     label: "Skills & tools",
     aside: "What I bring to a team",
     groups: [
-      { title: "Project management", items: ["Timelines & milestones", "Task distribution", "Contingency planning", "Stakeholder coordination"] },
+      { title: "Product management", items: ["Timelines & milestones", "Task distribution", "Contingency planning", "Stakeholder coordination"] },
       { title: "Product & design", items: ["User research", "Usability testing", "Prototyping", "UI/UX design"] },
       { title: "Engineering", items: ["Swift & SwiftUI", "iOS front end", "Machine learning basics (Strice)"] },
       { title: "Tools", items: ["Figma", "Miro", "Xcode"] },
