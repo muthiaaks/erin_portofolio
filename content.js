@@ -305,8 +305,7 @@ window.CONTENT = {
       [
         { title: "Author & presenter", text: "6th International Conference on Halal, Universiti Malaya", date: "Nov 2024" },
         { title: "Author & presenter", text: "International Student Symposium, UMI International Office", date: "Jul 2024" },
-        { title: "2nd runner up", text: "National Business Plan Competition, Universitas Sriwijaya", date: "Nov 2023" },
-        { title: "Product Management course", text: "Rakamin Academy", date: "Sep 2022" }
+        { title: "2nd runner up", text: "National Business Plan Competition, Universitas Sriwijaya", date: "Nov 2023" }
       ]
     ]
   },
