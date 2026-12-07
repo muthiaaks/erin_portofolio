@@ -50,7 +50,7 @@ window.CONTENT = {
     milestones: ["Research", "Plan", "Build", "Launch"]
   },
 
-  intro: "I'm **Erin**, a Management graduate building iOS apps at ==*Apple Developer Academy*== as project manager, designer and front-end engineer. I've worked at Grab, the Ministry of Finance and Telkom Indonesia, and coordinated international programs and events.",
+  intro: "I'm **Erin**, a Financial Management graduate building iOS apps at ==*Apple Developer Academy*== as project manager, designer and front-end engineer. I've worked at Grab, the Ministry of Finance and Telkom Indonesia, and coordinated international programs and events.",
 
   // Project showcase carousel. Order = order on the page. Add `src`/`alt` to an image to replace its placeholder.
   showcase: {
