@@ -50,7 +50,7 @@ window.CONTENT = {
     milestones: ["Research", "Plan", "Build", "Launch"]
   },
 
-  intro: "I'm **Erin**, a Financial Management graduate building iOS apps at ==*Apple Developer Academy*== as product manager, designer and front-end engineer. I've worked at Grab, the Ministry of Finance and Telkom Indonesia, and coordinated international programs and events.",
+  intro: "I'm **Erin**, a Financial Management graduate. At ==*Apple Developer Academy*==, I helped build six iOS apps as a product manager, designer and front-end engineer. I also worked at Grab, the Ministry of Finance and Telkom Indonesia, and coordinated international programs and events.",
 
   // Project showcase carousel. Order = order on the page. Add `src`/`alt` to an image to replace its placeholder.
   showcase: {
@@ -220,11 +220,11 @@ window.CONTENT = {
     projects: [
       {
         org: "Apple Developer Academy",
-        status: "progress",
+        status: "shipped",
         dates: "Feb 2026 to Dec 2026",
         role: "Learner · PM, design & front end",
-        text: "At **Apple Developer Academy, Binus Bali**, I've built six iOS apps, switching between product manager, designer and front-end engineer depending on what the team needed. I've worked on every stage: research, design, prototyping, coding and testing.",
-        milestones: { labels: ["Research", "Design", "Prototype", "Test"], progress: 66.6 },
+        text: "At **Apple Developer Academy, Binus Bali**, I built six iOS apps, switching between product manager, designer and front-end engineer depending on what the team needed. I worked on every stage, from research and design through prototyping, coding and testing.",
+        milestones: { labels: ["Research", "Design", "Prototype", "Test"], progress: 100 },
         images: [
           { size: "wide", src: "images/ada-senara-demo.jpg", alt: "Erin presenting Senara on stage with her team" },
           { size: "tall", src: "images/ada-senara-booth.jpg", alt: "Erin at the Senara exhibition booth with a guitar" },
