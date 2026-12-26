@@ -57,7 +57,7 @@ window.CONTENT = {
     label: "Project showcase",
     aside: "Drag, swipe or use the arrows",
     items: [
-      { slug: "senara", category: "iOS app", title: "Senara", org: "Apple Developer Academy, Binus Bali", year: "2026", role: "Team of 5 · 9 weeks", text: "An iOS app that teaches blind and low-vision beginners guitar chords by voice. Co-product manager, UI/UX designer and front-end developer.", links: [{ label: "Try on TestFlight", href: "https://testflight.apple.com/join/5jKJfXB2" }, { label: "Instagram", href: "https://www.instagram.com/senara_app" }], image: { src: "images/senara.jpg", alt: "Senara chord screens on two landscape iPhones" },
+      { slug: "senara", category: "iOS app", title: "Senara", org: "Apple Developer Academy, Binus Bali", year: "2026", role: "Team of 5 · 9 weeks", text: "An iOS app that teaches blind and low-vision beginners guitar chords by voice. Co-product manager, UI/UX designer and front-end developer.", links: [{ label: "Download on the App Store", href: "https://apps.apple.com/id/app/senara-learn-guitar-by-sound/id6833789998" }, { label: "Instagram", href: "https://www.instagram.com/senara_app" }], image: { src: "images/senara.jpg", alt: "Senara chord screens on two landscape iPhones" },
         details: {
           summary: "An iOS app that helps blind and low-vision beginners learn guitar chords independently, through spoken instructions, camera-based hand checks and audio analysis of each strum.",
           facts: [["Who it's for", "Blind and low-vision guitar beginners"], ["Team", "5 members"], ["Role", "Co-product manager, UI/UX designer, front-end developer"], ["When", "Sep to Nov 2026 · 9 weeks"], ["Where", "Apple Developer Academy, Binus Bali"], ["Tools", "SwiftUI, Core ML, Vision, AVFoundation, Speech"]],
@@ -81,7 +81,7 @@ window.CONTENT = {
               "Developed the SwiftUI front end",
               "Ran testing sessions with blind users at a local blind community"
             ] },
-            { kicker: "Outcome", title: "Submitted to the App Store", text: ["Senara is available on TestFlight and has been submitted to the App Store. It was presented at the Academy's demo day and exhibition, where guests tried it hands-on and responded warmly. Feedback from blind users and from sighted beginners has been positive."], images: [
+            { kicker: "Outcome", title: "Now on the App Store", text: ["We presented Senara at the Academy's demo day and exhibition, where guests tried it hands-on. Both blind users and sighted beginners shared positive feedback."], images: [
               { size: "wide", src: "images/ada-senara-demo.jpg", alt: "Erin presenting Senara on stage with her team" },
               { size: "tall", src: "images/ada-senara-booth.jpg", alt: "Erin at the Senara exhibition booth with a guitar" },
               { size: "full", src: "images/ada-senara-team.jpg", alt: "Senara team with guests who tested the app" }
