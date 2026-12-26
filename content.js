@@ -221,7 +221,7 @@ window.CONTENT = {
       {
         org: "Apple Developer Academy",
         status: "progress",
-        dates: "Feb 2026 to now",
+        dates: "Feb 2026 to Dec 2026",
         role: "Learner · PM, design & front end",
         text: "At **Apple Developer Academy, Binus Bali**, I've built six iOS apps, switching between product manager, designer and front-end engineer depending on what the team needed. I've worked on every stage: research, design, prototyping, coding and testing.",
         milestones: { labels: ["Research", "Design", "Prototype", "Test"], progress: 66.6 },
