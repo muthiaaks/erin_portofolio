@@ -44,7 +44,7 @@ a { color: inherit; }
 .hero { background: var(--band); color: var(--on-band); }
 .hero .wrap { min-height: min(100svh, 920px); display: flex; flex-direction: column; padding-block: 0 32px; }
 .nav { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding-block: 20px; }
-.nav-name::before { content: ""; flex: none; width: 38px; height: 43px; background: url("images/erin-face.svg") center / contain no-repeat; }
+.nav-name::before { content: ""; flex: none; width: 38px; height: 43px; background: url("images/erin-face.svg?v=2") center / contain no-repeat; }
 .nav-name { display: inline-flex; align-items: center; gap: 8px; font: 600 16px/1 var(--display); letter-spacing: -0.01em; text-decoration: none; white-space: nowrap; }
 .nav-links { display: flex; align-items: center; gap: 4px 24px; flex-wrap: wrap; justify-content: flex-end; }
 .nav-links a { font-size: 16px; text-decoration: none; min-height: 44px; display: inline-flex; align-items: center; background-image: linear-gradient(currentColor, currentColor); background-size: 0 1px; background-position: 0 75%; background-repeat: no-repeat; transition: background-size .2s var(--ease); }
